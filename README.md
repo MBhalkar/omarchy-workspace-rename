@@ -51,7 +51,13 @@ The plugin uses standard tools included with Omarchy:
 
 ### CLI Method
 
-The plugin also provides a command-line tool:
+The plugin also provides a command-line tool. The bar widget resolves the
+script itself, so GUI renaming works after a standard `omarchy plugin add`
+with no setup. To call the tool from a terminal, put it on your `PATH` once:
+
+```bash
+ln -s ~/.config/omarchy/plugins/io.github.mbhalkar.workspace-rename/omarchy-workspace-rename ~/.local/bin/
+```
 
 ```bash
 # Rename a workspace

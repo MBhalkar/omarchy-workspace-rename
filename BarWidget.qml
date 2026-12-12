@@ -76,6 +76,22 @@ BarWidget {
     renamingWorkspaceId = 0
   }
 
+  // The rename helper ships beside this file, but a standard `omarchy plugin
+  // add` installs only the checkout and never puts that script on PATH, so the
+  // bare command name resolves nowhere. Resolve it from the QML file's own
+  // location instead — the plugin directory is fixed relative to this file —
+  // and run it as argv, so the name never reaches a shell to be re-tokenized.
+  readonly property string renameScript: {
+    var url = String(Qt.resolvedUrl("omarchy-workspace-rename"))
+    if (url.indexOf("file://") !== 0) return ""
+    var path = url.slice("file://".length)
+    // Qt hands back a percent-encoded URL; a path with no escapes decodes to
+    // itself, and one containing a literal '%' that is not an escape throws —
+    // there the encoded form is already the real path, so keep it rather than
+    // abandoning the rename.
+    try { return decodeURIComponent(path) } catch (e) { return path }
+  }
+
   function saveWorkspaceName() {
     var wsId = renamingWorkspaceId
     var newName = renameInput.text.trim()
@@ -84,8 +100,9 @@ BarWidget {
 
     if (wsId <= 0) return
     if (newName === "" || newName.indexOf(" ") !== -1) return
+    if (root.renameScript === "") return
 
-    root.bar.run("omarchy-workspace-rename " + wsId + " " + Util.shellQuote(newName))
+    Util.execArgv([root.renameScript, String(wsId), newName])
   }
 
   readonly property real trailingGap: root.vertical ? 0 : Style.spaceReal(1.5)
