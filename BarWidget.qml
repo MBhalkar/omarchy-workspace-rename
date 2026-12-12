@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 BarWidget {
@@ -212,7 +213,7 @@ BarWidget {
 
       Text {
         text: "Rename Workspace " + root.renamingWorkspaceId
-        color: Color.foreground
+        color: Commons.Color.foreground
         font.family: Style.font.family
         font.pixelSize: Style.font.body
         horizontalAlignment: Text.AlignHCenter
