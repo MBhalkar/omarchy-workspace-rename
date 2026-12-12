@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- **Compatibility**: Qualified the theme color reference as `Commons.Color.foreground` and added `import qs.Commons as Commons`, so the widget loads on Omarchy 4.5 / 4.6+ (Qt 6.12), where the new `QtQuick.Color` type shadows a bare `Color`.
 - **Security**: Added Lua-string escaping for workspace names to prevent configuration injection. Workspace names are now validated against a strict allowlist (alphanumeric, underscores, hyphens) and escaped before being written to `hyprland.lua`. This prevents injection of arbitrary Lua code through malicious workspace names.
 
 ## 1.0.1
